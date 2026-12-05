@@ -18,6 +18,15 @@ fullnameOverride: ""
 # foundryVTTDownloadURL specifies the timed download URL you obtained through FoundryVTT.com
 foundryVTTDownloadURL: ""
 
+# foundryOptions are merged into FoundryVTT's Config/options.json on every start,
+# overriding changes made on its Setup screen for these keys.
+# With an ingress that uses TLS, proxySSL: true and proxyPort: 443 are set by
+# default, which FoundryVTT 14.371+ needs to accept WebSocket connections.
+# Values set here take precedence.
+foundryOptions: {}
+  # proxySSL: true
+  # proxyPort: 443
+
 # persistence contains settings regarding the data persistence
 persistence:
   enabled: true
