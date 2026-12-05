@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- Bump foundryvtt-containerized to 0.7.0: setting a new
+  `foundryVTTDownloadURL` now reinstalls FoundryVTT, for updates that
+  Foundry's own updater refuses ("Manual Installation Required").
+
+### Added
+
+- README sections on updating FoundryVTT and on the `proxySSL` /
+  `proxyPort` settings FoundryVTT 14.371+ needs behind an ingress.
+
+
 ## [0.1.0] - 2026-11-18
 
 This release changes the defaults; read before upgrading.

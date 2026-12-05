@@ -28,8 +28,7 @@ On its first start the container downloads FoundryVTT from that URL into
 the install volume and unzips it, which takes a minute or two; the pod is
 ready once Foundry answers. The URL is only valid for five
 minutes, and only needed for that first start: later starts find Foundry in
-the install volume. Update Foundry with its own updater in the setup
-screen, or empty the install volume and install again with a fresh URL.
+the install volume.
 
 Without a working install (no URL, or an expired one), the container
 serves a page with instructions instead. By default that page counts as
@@ -43,13 +42,41 @@ To uninstall the chart:
 helm delete my-foundryvtt-containerized
 ```
 
+## Updating FoundryVTT
+
+Minor updates can usually be installed with Foundry's own updater in the
+setup screen. Some updates show "Manual Installation Required" instead.
+For those, set `foundryVTTDownloadURL` to a fresh timed URL for the new
+version and upgrade the release. Whenever the URL changes, the container
+downloads it and replaces the installation; the old one is only removed
+once the download has succeeded. Your data volume is not touched.
+
+## Running behind an ingress or reverse proxy
+
+Since FoundryVTT 14.371, Foundry rejects WebSocket connections whose
+origin doesn't match the address it thinks it serves. Behind a
+TLS-terminating ingress the browser then shows `WebSocket connection to
+'wss://.../socket.io/...' failed`. Set these in `Config/options.json` in the
+data volume, or under Configuration in Foundry's setup screen, and restart
+the pod:
+
+```json
+"proxySSL": true,
+"proxyPort": 443
+```
+
+Foundry keeps these settings in its data volume, so the chart can't set
+them for you. See the
+[foundryvtt-containerized README](https://github.com/pgschk/foundryvtt-containerized#running-behind-a-reverse-proxy)
+for details.
+
 ## Important Helm values
 
 | Helm value                | Description                                                                                   | Example     |
 |---------------------------|-----------------------------------------------------------------------------------------------|-------------|
 | `foundryVTTDownloadURL`   | Timed Download URL you obtained through your [FoundryVTT.com](https://foundryvtt.com) account | https://... |
-| `persistence.installSize` | Size of the volume for the FoundryVTT installation as Kubernetes quantinty                    | 2Gi         |
-| `persistence.dataSize`    | Size of the volume for your FoundryVTT data as Kubernetes quantinty                           | 20Gi        |
+| `persistence.installSize` | Size of the volume for the FoundryVTT installation as Kubernetes quantity                       | 2Gi         |
+| `persistence.dataSize`    | Size of the volume for your FoundryVTT data as Kubernetes quantity                              | 20Gi        |
 | `probePath`               | Page the probes request: `/` (also ready on the instructions page) or `/api/status`             | /api/status |
 | `image.digest`            | Optional digest to pin the image build, appended to the tag                                   | sha256:...  |
 
