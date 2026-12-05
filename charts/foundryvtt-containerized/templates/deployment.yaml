@@ -39,6 +39,16 @@ spec:
             - name: FOUNDRYVTT_DOWNLOAD_URL
               value: {{ .Values.foundryVTTDownloadURL | quote }}
           {{- end }}
+          {{- $options := dict }}
+          {{- if and .Values.ingress.enabled .Values.ingress.tls }}
+          {{- /* Behind a TLS ingress FoundryVTT 14.371+ rejects WebSockets without these */}}
+          {{- $options = dict "proxySSL" true "proxyPort" 443 }}
+          {{- end }}
+          {{- $options = mergeOverwrite $options (deepCopy .Values.foundryOptions) }}
+          {{- if $options }}
+            - name: FOUNDRYVTT_OPTIONS
+              value: {{ toJson $options | quote }}
+          {{- end }}
           volumeMounts:
             - name: foundryvtt-data
               mountPath: /data/foundryvtt

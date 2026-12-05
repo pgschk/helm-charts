@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.2.0] - 2026-12-05
+
+Read before upgrading if you use an ingress with TLS.
+
+### Added
+
+- `foundryOptions`: merged into FoundryVTT's `Config/options.json` on every
+  start (`FOUNDRYVTT_OPTIONS` in foundryvtt-containerized 0.8.0).
+
+### Changed
+
+- Bump foundryvtt-containerized to 0.8.0.
+- With `ingress.enabled` and a non-empty `ingress.tls`, the chart now sets
+  `proxySSL: true` and `proxyPort: 443` in FoundryVTT's options, which
+  FoundryVTT 14.371+ needs to accept WebSocket connections. They override
+  the same settings made on the setup screen; set `foundryOptions` to
+  change them.
+
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
