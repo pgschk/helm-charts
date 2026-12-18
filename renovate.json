@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>pgschk/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "image.tag is empty so the chart uses appVersion; pinning would write a bare digest into the tag (repo:@sha256:…). Pin through image.digest instead.",
+      "matchFileNames": ["charts/foundryvtt-containerized/values.yaml"],
+      "pinDigests": false
+    }
   ]
 }
