@@ -366,6 +366,29 @@ entries:
     version: 0.0.2
   mqtt-load-checker:
   - apiVersion: v2
+    appVersion: v2.1.0
+    created: "2026-12-19T08:44:20.193708465Z"
+    description: Helm chart to deploy github.com/pablitovicente/mqtt-load-generator's
+      checker tool
+    digest: 6a497560ca0546eb2394c0e2d5c5e5d65ee5b1ec2294be1d08b4a2451bc4b41c
+    keywords:
+    - mqtt-load-generator
+    - mqtt-load-checkter
+    - mqtt
+    - load-generator
+    - load-checker
+    maintainers:
+    - email: pgeschke@gmail.com
+      name: pgschk
+      url: https://github.com/pgschk
+    name: mqtt-load-checker
+    sources:
+    - https://github.com/pgschk/helm-charts/tree/main/charts/mqtt-load-checker
+    type: application
+    urls:
+    - https://github.com/pgschk/helm-charts/releases/download/mqtt-load-checker-0.4.0/mqtt-load-checker-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
     appVersion: v1.0.8
     created: "2024-06-29T10:33:57.905130585Z"
     description: Helm chart to deploy github.com/pablitovicente/mqtt-load-generator's
@@ -435,6 +458,26 @@ entries:
     - https://github.com/pgschk/helm-charts/releases/download/mqtt-load-checker-0.1.0/mqtt-load-checker-0.1.0.tgz
     version: 0.1.0
   mqtt-load-generator:
+  - apiVersion: v2
+    appVersion: v2.1.0
+    created: "2026-12-19T08:44:20.424565716Z"
+    description: Helm chart to deploy github.com/pablitovicente/mqtt-load-generator
+    digest: a501cc80ef6865a67f504c6d7d9e6b6811158aade0d495a71c1734ffa5772651
+    keywords:
+    - mqtt-load-generator
+    - mqtt
+    - load-generator
+    maintainers:
+    - email: pgeschke@gmail.com
+      name: pgschk
+      url: https://github.com/pgschk
+    name: mqtt-load-generator
+    sources:
+    - https://github.com/pgschk/helm-charts/tree/main/charts/mqtt-load-generator
+    type: application
+    urls:
+    - https://github.com/pgschk/helm-charts/releases/download/mqtt-load-generator-0.5.0/mqtt-load-generator-0.5.0.tgz
+    version: 0.5.0
   - apiVersion: v2
     appVersion: v1.0.8
     created: "2024-06-29T10:33:58.024449788Z"
@@ -535,4 +578,4 @@ entries:
     urls:
     - https://github.com/pgschk/helm-charts/releases/download/mqtt-load-generator-0.1.0/mqtt-load-generator-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-05T17:00:30.969977937Z"
+generated: "2026-12-19T08:44:20.424629341Z"
