@@ -60,7 +60,7 @@ spec:
         - -q
         - {{ .qos | default "0" | quote }} # qos level to use
         {{- if eq .suffix true }}
-        - -suffix
+        - --suffix
         {{- end }}
       {{- end }}
       restartPolicy: {{ .Values.restartPolicy | default "Never" | quote }}
