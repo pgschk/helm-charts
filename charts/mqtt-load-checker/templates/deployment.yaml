@@ -37,7 +37,8 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           command:
-          - /checker
+          - /mqtt-load-generator
+          - sub
           {{- with .Values.mqtt | default dict }}
           args:
           - -h
