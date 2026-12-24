@@ -8,7 +8,7 @@ image:
   repository: ghcr.io/pablitovicente/mqtt-load-generator
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v2.1.0@sha256:df2eee9ec01b5c756870538892888a5b1a3d88e9a44bacd5dd17d00040ae58ec"
+  tag: "v2.2.0@sha256:4f0f90409dcf277aa196c46c96e159f9e71a60ab78d5d56a534a42a2020e15c5"
 
 imagePullSecrets: []
 nameOverride: ""
